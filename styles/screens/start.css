@@ -1,0 +1,34 @@
+/* ══════════════════════════════════════════════════════════════════
+   start.css – Hauptscreen (Startseite)
+
+   Vollflaechiges Hintergrundbild (DNA-Visual) im Content-Bereich.
+   Erreichbar ueber den STRONGER-Schriftzug in der Sidebar.
+
+   Konvention fuer Screens:
+   - Jeder Screen ist ein .screen-Container im Content
+   - Sichtbar nur wenn .is-active gesetzt ist (sonst display:none)
+══════════════════════════════════════════════════════════════════ */
+
+/* ──── Generischer Screen-Container ──── */
+/* (erster echter Screen im Projekt – dient als Muster fuer spaeter) */
+.screen {
+  display: none;          /* standardmaessig versteckt */
+}
+
+.screen.is-active {
+  display: block;         /* aktiver Screen wird gezeigt */
+}
+
+
+/* ──── Hauptscreen: DNA-Hintergrund ──── */
+.screen--start {
+  /* Bild fuellt den kompletten Content-Bereich */
+  background-image: url('../../assets/images/start-bg.png');
+  background-size: cover;          /* Bereich fuellen, ggf. Raender abschneiden */
+  background-position: center;     /* mittig ausrichten */
+  background-repeat: no-repeat;
+
+  /* Hoehe: fuellt die obere Grid-Zeile (1fr) des Content komplett */
+  height: 100%;
+  width: 100%;
+}

@@ -24,13 +24,23 @@
     <!-- ═══ SIDEBAR ═══ -->
     <aside class="sidebar">
 
-      <div class="sidebar__brand">
-        <span class="sidebar__brand-text">STRONGER</span>
-      </div>
-
       <nav class="sidebar__nav" aria-label="Hauptnavigation">
 
-        <button class="nav-item is-active" data-screen="profil" aria-label="Profil">
+        <button class="nav-item is-active" data-screen="start" aria-label="Stronger">
+          <span class="nav-item__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Hantel: Griffstange mit je zwei Gewichtsscheiben aussen -->
+              <line x1="7" y1="12" x2="17" y2="12"/>
+              <line x1="4" y1="9"  x2="4"  y2="15"/>
+              <line x1="7" y1="7.5" x2="7" y2="16.5"/>
+              <line x1="17" y1="7.5" x2="17" y2="16.5"/>
+              <line x1="20" y1="9"  x2="20" y2="15"/>
+            </svg>
+          </span>
+          <span class="nav-item__label">Stronger</span>
+        </button>
+
+        <button class="nav-item" data-screen="profil" aria-label="Profil">
           <span class="nav-item__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="8" r="4"/>
@@ -114,8 +124,11 @@
     <!-- ═══ HAUPT-CONTENT ═══ -->
     <main class="content">
 
+      <!-- Hauptscreen (Startseite) – DNA-Hintergrundbild -->
+      <section class="screen screen--start is-active" data-screen="start" aria-label="Startseite"></section>
+
       <!-- Platzhalter -->
-      <div class="content__placeholder">
+      <div class="content__placeholder is-hidden">
         <div class="content__placeholder-inner">
           <div class="content__placeholder-label">aktiver bereich</div>
           <div class="content__placeholder-screen" id="active-screen-name">profil</div>

@@ -40,7 +40,10 @@
 */
 
 
-/* ─── Screens ─── (kommen dazu sobald wir die Screens bauen)
+/* ─── Screens ─── */
+@import url('screens/start.css');
+
+/* (weitere kommen dazu sobald wir die Screens bauen)
 @import url('screens/profil.css');
 @import url('screens/quiz.css');
 @import url('screens/stack.css');

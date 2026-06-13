@@ -16,8 +16,10 @@ window.Navigation = (function () {
   'use strict';
 
   /* ──── DOM-Refs ──── */
-  var $navItems;
-  var $screenLabel;
+  var $navItems;       // alle Nav-Buttons der Sidebar
+  var $screenLabel;    // Label im Platzhalter
+  var $startScreen;    // Hauptscreen-Container (DNA-Bild)
+  var $placeholder;    // Platzhalter-Block
 
 
   /* ──── Screen wechseln ──── */
@@ -33,7 +35,7 @@ window.Navigation = (function () {
 
     aktiverScreen = neuerScreen;
 
-    // Sidebar visuell aktualisieren
+    // Sidebar visuell aktualisieren (Nav-Items UND Brand-Button)
     if ($navItems) {
       $navItems.forEach(function (item) {
         if (item.dataset.screen === neuerScreen) {
@@ -44,8 +46,19 @@ window.Navigation = (function () {
       });
     }
 
-    // Platzhalter aktualisieren
-    if ($screenLabel) {
+    // Hauptscreen vs. Platzhalter umschalten
+    var istStart = (neuerScreen === 'start');
+
+    if ($startScreen) {
+      $startScreen.classList.toggle('is-active', istStart);
+    }
+    if ($placeholder) {
+      // Platzhalter nur zeigen, wenn NICHT auf dem Hauptscreen
+      $placeholder.classList.toggle('is-hidden', istStart);
+    }
+
+    // Platzhalter-Label aktualisieren (nur relevant fuer Nicht-Start-Screens)
+    if ($screenLabel && !istStart) {
       $screenLabel.textContent = neuerScreen;
     }
 
@@ -66,6 +79,8 @@ window.Navigation = (function () {
   function init() {
     $navItems    = document.querySelectorAll('.nav-item');
     $screenLabel = document.getElementById('active-screen-name');
+    $startScreen = document.querySelector('.screen--start');
+    $placeholder = document.querySelector('.content__placeholder');
   }
 
 
