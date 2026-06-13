@@ -17,9 +17,9 @@
     ),
     var(--bg-base);
 
-  /* Grid: oben Inhalt flexibel, unten USP-Leiste fix */
+  /* Grid: Inhalt fuellt die volle Hoehe (USP-Leiste entfernt) */
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: 1fr;
 }
 
 

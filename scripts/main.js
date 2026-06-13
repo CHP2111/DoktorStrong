@@ -31,10 +31,6 @@
       window.Sidebar.init();
     }
 
-    if (window.UspBar && typeof window.UspBar.init === 'function') {
-      window.UspBar.init();
-    }
-
     // Weitere Module hier ergaenzen wenn dazu kommen:
     // window.Header && window.Header.init();
     // window.Toast && window.Toast.init();
